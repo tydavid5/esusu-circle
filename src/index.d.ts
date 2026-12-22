@@ -148,3 +148,21 @@ export declare function checkClaim(
   claim: Claim,
   circleState: Circle,
 ): ClaimCheck;
+
+export interface PayoutRequest {
+  member: Member;
+  claim: Claim;
+}
+
+export interface PayoutRelease {
+  released: boolean;
+  reasons: string[];
+  payout: Payout | null;
+  verification: MemberVerification;
+  claimCheck: ClaimCheck;
+}
+
+export declare function releasePayout(
+  circle: Circle,
+  request: PayoutRequest,
+): PayoutRelease;
