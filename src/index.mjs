@@ -9,3 +9,5 @@ export {
 } from "./rotation.mjs";
 
 export { verifyMember, checkClaim } from "./verification.mjs";
+
+export { releasePayout } from "./payout.mjs";
