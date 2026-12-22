@@ -7,3 +7,5 @@ export {
   nextPayout,
   circleSummary,
 } from "./rotation.mjs";
+
+export { verifyMember, checkClaim } from "./verification.mjs";
