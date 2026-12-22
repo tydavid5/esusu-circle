@@ -95,3 +95,56 @@ export declare function circleSummary(
   circle: Circle,
   asOfDate?: string,
 ): CircleSummary;
+
+export interface Member {
+  memberId: string;
+  displayName: string;
+  /** Contact number, when provided. */
+  phone?: string;
+  /** Whether an identity check has been completed outside this module. */
+  identityChecked: boolean;
+  /** ISO date the member joined, YYYY-MM-DD. */
+  joinedOn: string;
+}
+
+export interface MemberContext {
+  circleName: string;
+  existingMemberIds: string[];
+  /** ISO date the check is run for, injected, never the wall clock. */
+  asOfDate: string;
+}
+
+export interface MemberVerification {
+  memberId: string;
+  verified: boolean;
+  reasons: string[];
+  checkedOn: string;
+}
+
+export interface Claim {
+  claimId: string;
+  round: number;
+  memberId: string;
+  /** Amount claimed, integer minor units. */
+  amountMinor: number;
+  /** ISO date the claim was made, YYYY-MM-DD. */
+  claimedOn: string;
+}
+
+export interface ClaimCheck {
+  claimId: string;
+  approved: boolean;
+  reasons: string[];
+  /** The approved amount, 0 when not approved. */
+  amountMinor: number;
+  checkedOn: string;
+}
+
+export declare function verifyMember(
+  member: Member,
+  context: MemberContext,
+): MemberVerification;
+export declare function checkClaim(
+  claim: Claim,
+  circleState: Circle,
+): ClaimCheck;
