@@ -1,0 +1,1 @@
+{"description":"Core engine for rotating community savings circles, ajo and esusu, Nigeria first.","engines":{"node":">=20"},"exports":{".":{"import":"./src/index.mjs","types":"./src/index.d.ts"}},"main":"./src/index.mjs","name":"esusu-circle","private":true,"scripts":{"test":"node --test"},"type":"module","types":"./src/index.d.ts","version":"0.1.0"}
